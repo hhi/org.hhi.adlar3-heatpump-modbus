@@ -1,4 +1,10 @@
 {
+  "3.16.1": {
+    "en": "In live monitoring, the temperature lines of the heating curve chart in the process diagram now match the operating point, and flow, PWM and temperature difference stay readable on a narrow screen.",
+    "nl": "In live monitoring komen de temperatuurlijnen van de stooklijngrafiek in het processchema nu overeen met het werkpunt, en blijven debiet, PWM en temperatuurverschil ook op een smal scherm leesbaar.",
+    "de": "Im Live-Monitoring stimmen die Temperaturlinien des Heizkurvendiagramms im Prozessschema jetzt mit dem Arbeitspunkt überein, und Durchfluss, PWM und Temperaturdifferenz bleiben auch auf einem schmalen Bildschirm lesbar.",
+    "fr": "Dans la surveillance en direct, les lignes de température du graphique de la courbe de chauffe dans le schéma de processus correspondent désormais au point de fonctionnement, et le débit, le PWM et l'écart de température restent lisibles sur un écran étroit."
+  },
   "3.16.0": {
     "en": "Wind correction now works only in the positional control mode and compares the wind with the average of the past 7 days: more wind than average gives a slightly higher supply temperature, less wind a slightly lower one. New setting: wind sensitivity of the house (sheltered, average or exposed).",
     "nl": "Windcorrectie werkt nu alleen in de positionele regelmodus en vergelijkt de wind met het gemiddelde van de afgelopen 7 dagen: meer wind dan gemiddeld geeft een iets hogere aanvoertemperatuur, minder wind een iets lagere. Nieuwe instelling: windgevoeligheid van de woning (beschut, gemiddeld of onbeschut).",
