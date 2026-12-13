@@ -1,4 +1,10 @@
 {
+  "3.15.0": {
+    "en": "Modbus answers that do not match the request are now ignored, so a mixed-up answer no longer changes a value. The change page of live monitoring shows how often this happened.",
+    "nl": "Modbus-antwoorden die niet bij de vraag passen, worden nu genegeerd, zodat een verwisseld antwoord geen waarde meer verandert. De wijzigingenpagina van live monitoring toont hoe vaak dat gebeurde.",
+    "de": "Modbus-Antworten, die nicht zur Anfrage passen, werden jetzt ignoriert, sodass eine vertauschte Antwort keinen Wert mehr ändert. Die Änderungsseite des Live-Monitorings zeigt, wie oft das vorkam.",
+    "fr": "Les réponses Modbus qui ne correspondent pas à la requête sont désormais ignorées : une réponse inversée ne modifie plus aucune valeur. La page des modifications de la surveillance en direct indique combien de fois cela s'est produit."
+  },
   "3.14.0": {
     "en": "The performance report now only scores efficiency, the water circuit and health, and compares the COP with what is possible at the supply and outdoor temperature; the other parts are shown for information, in your own language. SCOP now counts at most one measurement per hour.",
     "nl": "Het prestatierapport geeft alleen nog een score voor efficiëntie, watercircuit en gezondheid, en vergelijkt de COP met wat bij de aanvoer- en buitentemperatuur mogelijk is; de overige onderdelen staan erbij ter informatie, in je eigen taal. SCOP telt nu hoogstens één meting per uur.",
