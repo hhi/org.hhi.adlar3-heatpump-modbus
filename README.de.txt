@@ -73,6 +73,8 @@ Oeffnen Sie die Dashboards mit einem Browser im selben lokalen Netzwerk wie Home
 - http://<homey-ip>:8090/expert - Experten-Dashboard mit Modbus-Adressen, P/L-Parameter-IDs und Live-Lese-/Schreibwerkzeugen
 - http://<homey-ip>:8090/changelog - Register Change Log mit Aenderungszaehlern, Intervallen und Pollgruppen-Empfehlungen pro Register
 
+Das Ansehen erfordert keinen Code. Zum Anpassen eines Wertes geben Sie einmal pro Browser den Zugangscode ein. Homey zeigt ihn in den Einstellungen unter Zugangscode Live-Monitoring.
+
 Ersetzen Sie <homey-ip> durch die IP-Adresse Ihres Homey Pro. Verwenden Sie das Experten-Dashboard vorsichtig: schreibbare Modbus-Register koennen das Verhalten der Waermepumpe aendern.
 Der Standard-Dashboard-Port ist 8090; wenn Sie die Einstellung Dashboard-Port geaendert haben, verwenden Sie diesen Port in der URL.
 

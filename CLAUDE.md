@@ -56,6 +56,8 @@ This is a Homey SDK v3 app that gives Homey Pro local Modbus TCP access to Adlar
 
 `DashboardService` serves static files from `public/` on a configurable port (default 8090). Pages: `dashboard.html` (live), `dashboard-interactive.html` (read/write), `dashboard-live.html` (capability tiles), `dashboard-expert.html` (all registers), `dashboard-changelog.html` (register change log). See ADR-041/041a.
 
+**Dashboard write access**: every route that writes to a heat pump needs the device's access code (`dashboard_access_code`), checked by `DashboardAccessGuard` in `lib/shared/dashboard-access.ts`. Every POST also goes through `assertOwnOrigin()` and `readDashboardBody()` (JSON only, 4 kB). Add a new write route to `WRITE_ROUTES`, call it from the page with `adlarAccessFetch()` (`public/access-code.js`), never add `Access-Control-Allow-Origin`, and never log the code.
+
 The capability-to-register mapping is documented in `docs/Dev support/capability-modbus-mapping.md`; keep it in sync when adding or remapping capabilities.
 
 ### Architecture Decision Records

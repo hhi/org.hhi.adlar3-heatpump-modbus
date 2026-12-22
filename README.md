@@ -76,6 +76,11 @@ Open the dashboards from a browser on the same local network as Homey:
 - `http://<homey-ip>:8090/expert` — expert register dashboard with Modbus addresses, P/L parameter IDs and live read/write tools
 - `http://<homey-ip>:8090/changelog` — register change log with per-register change counts, intervals and poll-group recommendations
 
+Viewing works without a code. To change a value, enter the access code once per
+browser. You find it in the heat pump's device settings, under
+**Live monitoring access code**. **Create a new access code** ends access for all
+browsers that use the old code.
+
 Replace `<homey-ip>` with the IP address of your Homey Pro. Use the expert dashboard with care: writable Modbus registers can change heat pump behaviour.
 The default dashboard port is `8090`; if you changed the Dashboard port setting, use that port in the URL instead.
 
@@ -85,6 +90,7 @@ The default dashboard port is `8090`; if you changed the Dashboard port setting,
 - TCP port
 - Modbus Unit ID
 - Dashboard port (default `8090`)
+- Live monitoring access code (needed to change values, filled in by the app)
 - Superfast, fast, medium and slow polling intervals
 - COP calculation switch; when disabled, COP and SCOP capability updates are stopped
 - Internal power measurement capabilities are enabled by default for Aurora III

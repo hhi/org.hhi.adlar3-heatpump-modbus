@@ -15,11 +15,14 @@ const { registerBitTable } = require('../../.homeybuild/lib/aurora3/protocol/adl
 
 const APP_DIR = path.join(__dirname, '..', '..');
 
+const ACCESS_CODE = 'ABCD-2345';
+
 /** Start a dashboard on a free port; returns { base, service, close }. */
 async function startDashboard(configure) {
   const service = new DashboardService({
     appDir: APP_DIR, publicDir: path.join(APP_DIR, 'public'), logger: () => {}, port: 0,
   });
+  service.setAccessCodeCallback(() => ACCESS_CODE);
   configure?.(service);
   service.start();
   await new Promise((resolve) => {
@@ -32,7 +35,7 @@ async function startDashboard(configure) {
 async function postJson(url, body) {
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Adlar-Access-Code': ACCESS_CODE },
     body: JSON.stringify(body),
   });
   return { status: res.status, json: await res.json() };
