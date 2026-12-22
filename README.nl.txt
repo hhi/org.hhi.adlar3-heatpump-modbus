@@ -73,6 +73,8 @@ Open de dashboards met een browser op hetzelfde lokale netwerk als Homey:
 - http://<homey-ip>:8090/expert - expertdashboard met Modbus-adressen, P/L-parameter-ID's en live lees-/schrijftools
 - http://<homey-ip>:8090/changelog - register change log met wijzigingsteller, intervallen en pollgroepadvies per register
 
+Meekijken kan zonder code. Voor het wijzigen van een waarde vul je één keer per browser de toegangscode in. Je vindt die in de apparaatinstellingen van de warmtepomp, onder Toegangscode live monitoring.
+
 Vervang <homey-ip> door het IP-adres van je Homey Pro. Gebruik het expertdashboard zorgvuldig: schrijfbare Modbus-registers kunnen het gedrag van de warmtepomp wijzigen.
 De standaard dashboardpoort is 8090; als je de instelling Dashboardpoort hebt aangepast, gebruik dan die poort in de URL.
 
