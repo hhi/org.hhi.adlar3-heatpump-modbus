@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "org.hhi.adlar3-heatpump-modbus",
-  "version": "3.16.8",
+  "version": "3.18.0",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
@@ -2088,19 +2088,19 @@
         "title": {
           "en": "Inlet temperature changed",
           "nl": "Water intrede temperatuur gewijzigd",
-          "de": "Vorlauftemperatur geändert",
+          "de": "Rücklauftemperatur geändert",
           "fr": "Température d'entrée changée"
         },
         "titleFormatted": {
           "en": "Inlet temperature changed [[condition]] [[temperature]]°C",
           "nl": "Water intrede temperatuur gewijzigd [[condition]] [[temperature]]°C",
-          "de": "Vorlauftemperatur geändert [[condition]] [[temperature]]°C",
+          "de": "Rücklauftemperatur geändert [[condition]] [[temperature]]°C",
           "fr": "Température d'entrée changée [[condition]] [[temperature]]°C"
         },
         "hint": {
           "en": "Triggers when water inlet temperature goes above or below a specified level",
           "nl": "Wordt geactiveerd wanneer water intrede temperatuur boven of onder een bepaald nivo gaat",
-          "de": "Wird ausgelöst, wenn die Vorlauftemperatur einen angegebenen Schwellenwert über- oder unterschreitet",
+          "de": "Wird ausgelöst, wenn die Rücklauftemperatur einen angegebenen Schwellenwert über- oder unterschreitet",
           "fr": "Se déclenche lorsque la température d'entrée d'eau dépasse ou descend en dessous d'un niveau spécifié"
         },
         "highlight": true,
@@ -2168,7 +2168,7 @@
             "title": {
               "en": "Current inlet temperature",
               "nl": "Huidige water intrede temperatuur",
-              "de": "Aktuelle Vorlauftemperatur",
+              "de": "Aktuelle Rücklauftemperatur",
               "fr": "Température d'entrée actuelle"
             },
             "example": 45.5
@@ -2180,13 +2180,13 @@
         "title": {
           "en": "Inlet temperature is changed",
           "nl": "Water intrede temperatuur is veranderd",
-          "de": "Vorlauftemperatur hat sich geändert",
+          "de": "Rücklauftemperatur hat sich geändert",
           "fr": "La température d'entrée a changé"
         },
         "hint": {
           "en": "Triggers when water inlet temperature changes by at least 0.5°C",
           "nl": "Wordt geactiveerd wanneer de water intrede temperatuur minimaal 0,5°C wijzigt",
-          "de": "Wird ausgelöst, wenn sich die Vorlauftemperatur um mindestens 0,5°C ändert",
+          "de": "Wird ausgelöst, wenn sich die Rücklauftemperatur um mindestens 0,5°C ändert",
           "fr": "Se déclenche lorsque la température d'entrée d'eau change d'au moins 0,5°C"
         },
         "args": [
@@ -2203,7 +2203,7 @@
             "title": {
               "en": "Current inlet temperature",
               "nl": "Huidige water intrede temperatuur",
-              "de": "Aktuelle Vorlauftemperatur",
+              "de": "Aktuelle Rücklauftemperatur",
               "fr": "Température d'entrée actuelle"
             },
             "example": 45.5
@@ -2214,7 +2214,7 @@
             "title": {
               "en": "Previous inlet temperature",
               "nl": "Vorige water intrede temperatuur",
-              "de": "Vorherige Vorlauftemperatur",
+              "de": "Vorherige Rücklauftemperatur",
               "fr": "Température d'entrée précédente"
             },
             "example": 44.8
@@ -2427,19 +2427,19 @@
         "title": {
           "en": "Outlet temperature changed",
           "nl": "Water uittrede temperatuur gewijzigd",
-          "de": "Rücklauftemperatur geändert",
+          "de": "Vorlauftemperatur geändert",
           "fr": "Température de sortie changée"
         },
         "titleFormatted": {
           "en": "Outlet temperature changed [[condition]] [[temperature]]°C",
           "nl": "Water uittrede temperatuur gewijzigd [[condition]] [[temperature]]°C",
-          "de": "Rücklauftemperatur geändert [[condition]] [[temperature]]°C",
+          "de": "Vorlauftemperatur geändert [[condition]] [[temperature]]°C",
           "fr": "Température de sortie changée [[condition]] [[temperature]]°C"
         },
         "hint": {
           "en": "Triggers when water outlet temperature goes above or below a specified level",
           "nl": "Wordt geactiveerd wanneer water uittrede temperatuur boven of onder een bepaald nivo gaat",
-          "de": "Wird ausgelöst, wenn die Rücklauftemperatur einen angegebenen Schwellenwert über- oder unterschreitet",
+          "de": "Wird ausgelöst, wenn die Vorlauftemperatur einen angegebenen Schwellenwert über- oder unterschreitet",
           "fr": "Se déclenche lorsque la température de sortie d'eau dépasse ou descend en dessous d'un niveau spécifié"
         },
         "highlight": true,
@@ -2507,7 +2507,7 @@
             "title": {
               "en": "Current outlet temperature",
               "nl": "Huidige water uittrede temperatuur",
-              "de": "Aktuelle Rücklauftemperatur",
+              "de": "Aktuelle Vorlauftemperatur",
               "fr": "Température de sortie actuelle"
             },
             "example": 25.5
@@ -2519,13 +2519,13 @@
         "title": {
           "en": "Outlet temperature is changed",
           "nl": "Water uittrede temperatuur is veranderd",
-          "de": "Rücklauftemperatur hat sich geändert",
+          "de": "Vorlauftemperatur hat sich geändert",
           "fr": "La température de sortie a changé"
         },
         "hint": {
           "en": "Triggers when water outlet temperature changes by at least 0.5°C",
           "nl": "Wordt geactiveerd wanneer de water uittrede temperatuur minimaal 0,5°C wijzigt",
-          "de": "Wird ausgelöst, wenn sich die Rücklauftemperatur um mindestens 0,5°C ändert",
+          "de": "Wird ausgelöst, wenn sich die Vorlauftemperatur um mindestens 0,5°C ändert",
           "fr": "Se déclenche lorsque la température de sortie d'eau change d'au moins 0,5°C"
         },
         "args": [
@@ -2542,7 +2542,7 @@
             "title": {
               "en": "Current outlet temperature",
               "nl": "Huidige water uittrede temperatuur",
-              "de": "Aktuelle Rücklauftemperatur",
+              "de": "Aktuelle Vorlauftemperatur",
               "fr": "Température de sortie actuelle"
             },
             "example": 25.5
@@ -2553,7 +2553,7 @@
             "title": {
               "en": "Previous outlet temperature",
               "nl": "Vorige water uittrede temperatuur",
-              "de": "Vorherige Rücklauftemperatur",
+              "de": "Vorherige Vorlauftemperatur",
               "fr": "Température de sortie précédente"
             },
             "example": 24.8
@@ -5415,10 +5415,10 @@
           "fr": "Envoyer les prix de l'énergie externes [[prices_json]] pour l'optimisation des prix"
         },
         "hint": {
-          "en": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {\"0\":0.11,\"1\":0.10,...} with hour keys.",
-          "nl": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {\"0\":0.11,\"1\":0.10,...} met uur-keys.",
-          "de": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {\"0\":0.11,\"1\":0.10,...} mit Stundenschlüsseln.",
-          "fr": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {\"0\":0.11,\"1\":0.10,...} avec clés horaires."
+          "en": "Sends hourly energy prices (€/kWh) from external source to enable price-based optimization. Accepts two formats: Array [0.11,0.10,...] where index=hour offset (0=current hour), or Object {\"0\":0.11,\"1\":0.10,...} with hour keys. Do you send prices per quarter of an hour or all-in prices? Then choose that in the device settings, under 'Supplied prices'.",
+          "nl": "Stuurt uurlijkse energieprijzen (€/kWh) van externe bron om prijsgebaseerde optimalisatie mogelijk te maken. Accepteert twee formaten: Array [0.11,0.10,...] waarbij index=uur offset (0=huidig uur), of Object {\"0\":0.11,\"1\":0.10,...} met uur-keys. Stuurt u prijzen per kwartier of all-in prijzen? Kies dat dan in de apparaatinstellingen, bij 'Aangeleverde prijzen'.",
+          "de": "Sendet stündliche Energiepreise (€/kWh) von externer Quelle zur preisbasierten Optimierung. Akzeptiert zwei Formate: Array [0.11,0.10,...] wobei Index=Stundenoffset (0=aktuelle Stunde), oder Objekt {\"0\":0.11,\"1\":0.10,...} mit Stundenschlüsseln. Senden Sie Preise pro Viertelstunde oder All-in-Preise? Wählen Sie das dann in den Geräteeinstellungen unter 'Übermittelte Preise'.",
+          "fr": "Envoie les prix horaires de l'énergie (€/kWh) depuis une source externe pour l'optimisation basée sur les prix. Accepte deux formats: Array [0.11,0.10,...] où index=décalage horaire (0=heure actuelle), ou Objet {\"0\":0.11,\"1\":0.10,...} avec clés horaires. Vous envoyez des prix par quart d'heure ou des prix all-in ? Choisissez-le alors dans les réglages de l'appareil, sous 'Prix fournis'."
         },
         "highlight": true,
         "args": [
@@ -6192,6 +6192,8 @@
         "adlar_compressor_on",
         "adlar_mode",
         "adlar_state_compressor_state",
+        "adlar_compressor_starts_total",
+        "adlar_compressor_hours_total",
         "adlar_state_defrost_state",
         "adlar_antifreeze",
         "adlar_sterilization",
@@ -6834,6 +6836,58 @@
                 "fr": "Activer le calcul automatique du COP (efficacité) en utilisant les sources de données disponibles."
               },
               "value": true
+            }
+          ]
+        },
+        {
+          "id": "compressor_counters",
+          "type": "group",
+          "label": {
+            "en": "Compressor counters: starting values",
+            "nl": "Compressortellers: startwaarden",
+            "de": "Kompressorzähler: Startwerte",
+            "fr": "Compteurs du compresseur : valeurs de départ"
+          },
+          "children": [
+            {
+              "id": "compressor_starts_before",
+              "type": "number",
+              "label": {
+                "en": "Compressor starts before the app",
+                "nl": "Compressorstarts vóór de app",
+                "de": "Kompressorstarts vor der App",
+                "fr": "Démarrages du compresseur avant l'application"
+              },
+              "hint": {
+                "en": "The app counts from the moment this sensor appeared. Enter how many starts the heat pump had made before that; they are added to Compressor starts (total). If you know today's total, enter that total minus what the app has counted itself. You can correct it at any time. Insights shows the added amount as a one-time jump.",
+                "nl": "De app telt vanaf het moment dat deze sensor erbij kwam. Vul in hoeveel starts de warmtepomp daarvoor al had gemaakt; die komen bij Compressorstarts (totaal). Weet je het totaal van nu, vul dan dat totaal in min wat de app zelf al heeft geteld. Je kunt het altijd nog corrigeren. In Insights zie je de verhoging als een eenmalige sprong.",
+                "de": "Die App zählt ab dem Moment, in dem dieser Sensor hinzukam. Geben Sie ein, wie viele Starts die Wärmepumpe davor schon hatte; sie werden zu Kompressorstarts (gesamt) addiert. Wenn Sie die heutige Gesamtzahl kennen, geben Sie diese abzüglich der eigenen Zählung der App ein. Sie können es jederzeit korrigieren. Insights zeigt die Erhöhung als einmaligen Sprung.",
+                "fr": "L'application compte à partir du moment où ce capteur a été ajouté. Indiquez combien de démarrages la pompe à chaleur avait déjà effectués ; ils sont ajoutés à Démarrages du compresseur (total). Si vous connaissez le total actuel, indiquez ce total moins ce que l'application a compté elle-même. Vous pouvez le corriger à tout moment. Insights montre l'augmentation comme un saut unique."
+              },
+              "value": 0,
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            },
+            {
+              "id": "compressor_hours_before",
+              "type": "number",
+              "label": {
+                "en": "Compressor running hours before the app",
+                "nl": "Draaiuren compressor vóór de app",
+                "de": "Kompressor-Betriebsstunden vor der App",
+                "fr": "Heures de marche du compresseur avant l'application"
+              },
+              "hint": {
+                "en": "Added to Compressor running hours (total). In hours, with at most one decimal.",
+                "nl": "Komt bij Draaiuren compressor (totaal). In uren, met hooguit één decimaal.",
+                "de": "Wird zu Kompressor-Betriebsstunden (gesamt) addiert. In Stunden, mit höchstens einer Dezimalstelle.",
+                "fr": "Ajouté à Heures de marche du compresseur (total). En heures, avec une décimale au maximum."
+              },
+              "value": 0,
+              "min": 0,
+              "max": 1000000,
+              "step": 0.1
             }
           ]
         },
@@ -7808,6 +7862,80 @@
               "value": false
             },
             {
+              "id": "price_input_interval",
+              "type": "dropdown",
+              "label": {
+                "en": "Supplied prices: period",
+                "nl": "Aangeleverde prijzen: tijdvak",
+                "de": "Übermittelte Preise: Zeitraum",
+                "fr": "Prix fournis : période"
+              },
+              "hint": {
+                "en": "Period of each price you send with the flow card 'Send energy prices to heat pump'. Per quarter: the app averages the prices per hour. The first price belongs to the start of the current hour; if your list starts at midnight, leave out the past hours. A change applies from the next prices you send. Default: Per hour.",
+                "nl": "Tijdvak van elke prijs die u stuurt met de flowkaart 'Stuur energieprijzen naar warmtepomp'. Per kwartier: de app middelt de prijzen per uur. De eerste prijs hoort bij het begin van het huidige uur; begint uw lijst om middernacht, laat dan de voorbije uren weg. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Per uur.",
+                "de": "Zeitraum jedes Preises, den Sie mit der Flow-Karte 'Energiepreise an Wärmepumpe senden' senden. Pro Viertelstunde: Die App mittelt die Preise pro Stunde. Der erste Preis gehört zum Beginn der aktuellen Stunde; beginnt Ihre Liste um Mitternacht, lassen Sie die vergangenen Stunden weg. Eine Änderung gilt ab den nächsten Preisen, die Sie senden. Standard: Pro Stunde.",
+                "fr": "Période de chaque prix envoyé avec la carte flow 'Envoyer les prix de l'énergie à la pompe à chaleur'. Par quart d'heure : l'app calcule la moyenne par heure. Le premier prix correspond au début de l'heure en cours ; si votre liste commence à minuit, omettez les heures passées. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Par heure."
+              },
+              "value": "hour",
+              "values": [
+                {
+                  "id": "hour",
+                  "label": {
+                    "en": "Per hour",
+                    "nl": "Per uur",
+                    "de": "Pro Stunde",
+                    "fr": "Par heure"
+                  }
+                },
+                {
+                  "id": "quarter",
+                  "label": {
+                    "en": "Per quarter of an hour",
+                    "nl": "Per kwartier",
+                    "de": "Pro Viertelstunde",
+                    "fr": "Par quart d'heure"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "price_input_type",
+              "type": "dropdown",
+              "label": {
+                "en": "Supplied prices: type",
+                "nl": "Aangeleverde prijzen: soort",
+                "de": "Übermittelte Preise: Art",
+                "fr": "Prix fournis : type"
+              },
+              "hint": {
+                "en": "Bare market price: without VAT, supplier fee and energy tax. All-in: with all three; the app first takes off the amounts filled in below, so they are not counted twice. A change applies from the next prices you send. Default: Bare market price.",
+                "nl": "Kale marktprijs: zonder BTW, inkoopvergoeding en energiebelasting. All-in: met alle drie; de app haalt er eerst de bedragen af die hieronder zijn ingevuld, zodat ze niet dubbel tellen. Een wijziging geldt vanaf de volgende prijzen die u stuurt. Standaard: Kale marktprijs.",
+                "de": "Reiner Marktpreis: ohne MwSt, Lieferantengebühr und Energiesteuer. All-in: mit allen dreien; die App zieht zuerst die unten eingetragenen Beträge ab, damit sie nicht doppelt zählen. Eine Änderung gilt ab den nächsten Preisen, die Sie senden. Standard: Reiner Marktpreis.",
+                "fr": "Prix de marché brut : sans TVA, frais fournisseur ni taxe énergie. All-in : avec les trois ; l'app déduit d'abord les montants indiqués ci-dessous afin qu'ils ne soient pas comptés deux fois. Une modification s'applique à partir des prochains prix envoyés. Par défaut : Prix de marché brut."
+              },
+              "value": "market",
+              "values": [
+                {
+                  "id": "market",
+                  "label": {
+                    "en": "Bare market price",
+                    "nl": "Kale marktprijs",
+                    "de": "Reiner Marktpreis",
+                    "fr": "Prix de marché brut"
+                  }
+                },
+                {
+                  "id": "all_in",
+                  "label": {
+                    "en": "All-in (incl. VAT, supplier fee and energy tax)",
+                    "nl": "All-in (incl. BTW, inkoopvergoeding en energiebelasting)",
+                    "de": "All-in (inkl. MwSt, Lieferantengebühr und Energiesteuer)",
+                    "fr": "All-in (TVA, frais fournisseur et taxe énergie compris)"
+                  }
+                }
+              ]
+            },
+            {
               "id": "price_calculation_mode",
               "type": "dropdown",
               "label": {
@@ -7817,10 +7945,10 @@
                 "fr": "Mode de calcul du prix"
               },
               "hint": {
-                "en": "Market: spot price + VAT only. Market+: adds supplier fee. All-in: adds energy tax (complete cost).",
-                "nl": "Marktprijs: spotprijs + BTW. Marktprijs+: incl. leveranciersopslag. All-in: incl. energiebelasting (complete kosten).",
-                "de": "Markt: Spotpreis + MwSt. Markt+: plus Lieferantengebühr. All-in: plus Energiesteuer (Gesamtkosten).",
-                "fr": "Marché: prix spot + TVA. Marché+: ajoute frais fournisseur. All-in: ajoute taxe énergie (coût complet)."
+                "en": "The price the app shows and calculates costs with. It adds to the bare market price: Market: VAT. Market+: VAT and supplier fee. All-in: VAT, supplier fee and energy tax. Do you send all-in prices? Then choose that under 'Supplied prices: type'.",
+                "nl": "De prijs die de app toont en waarmee de app de kosten berekent. Bij de kale marktprijs komt: Marktprijs: BTW. Marktprijs+: BTW en inkoopvergoeding. All-in: BTW, inkoopvergoeding en energiebelasting. Stuurt u all-in prijzen? Kies dat dan bij 'Aangeleverde prijzen: soort'.",
+                "de": "Der Preis, den die App anzeigt und mit dem sie die Kosten berechnet. Zum reinen Marktpreis kommt hinzu: Markt: MwSt. Markt+: MwSt und Lieferantengebühr. All-in: MwSt, Lieferantengebühr und Energiesteuer. Senden Sie All-in-Preise? Wählen Sie das dann unter 'Übermittelte Preise: Art'.",
+                "fr": "Le prix que l'app affiche et avec lequel elle calcule les coûts. Au prix de marché brut s'ajoute : Marché : TVA. Marché+ : TVA et frais fournisseur. All-in : TVA, frais fournisseur et taxe énergie. Vous envoyez des prix all-in ? Choisissez-le alors sous 'Prix fournis : type'."
               },
               "value": "all_in",
               "values": [
@@ -7863,10 +7991,10 @@
                 "fr": "Frais fournisseur (€/kWh TTC)"
               },
               "hint": {
-                "en": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value.",
-                "nl": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde.",
-                "de": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert.",
-                "fr": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur."
+                "en": "Supplier/trading fee per kWh, including VAT. Check your energy contract for this value. Also needed if you send all-in prices.",
+                "nl": "Leveranciersopslag per kWh, inclusief BTW. Controleer uw energiecontract voor deze waarde. Ook nodig als u all-in prijzen stuurt.",
+                "de": "Lieferantengebühr pro kWh, inklusive MwSt. Überprüfen Sie Ihren Energievertrag auf diesen Wert. Auch nötig, wenn Sie All-in-Preise senden.",
+                "fr": "Frais de fournisseur/négoce par kWh, TTC. Vérifiez votre contrat d'énergie pour cette valeur. Nécessaire aussi si vous envoyez des prix all-in."
               },
               "value": 0.0182,
               "attr": {
@@ -7885,10 +8013,10 @@
                 "fr": "Taxe énergie (€/kWh TTC)"
               },
               "hint": {
-                "en": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate.",
-                "nl": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief.",
-                "de": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate.",
-                "fr": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel."
+                "en": "Energy tax per kWh, including VAT. Netherlands 2024: ~€0.11085. Check your invoice for current rate. Also needed if you send all-in prices.",
+                "nl": "Energiebelasting per kWh, inclusief BTW. Nederland 2024: ~€0.11085. Controleer uw factuur voor actueel tarief. Ook nodig als u all-in prijzen stuurt.",
+                "de": "Energiesteuer pro kWh, inklusive MwSt. Niederlande 2024: ~€0.11085. Überprüfen Sie Ihre Rechnung für aktuelle Rate. Auch nötig, wenn Sie All-in-Preise senden.",
+                "fr": "Taxe sur l'énergie par kWh, TTC. Pays-Bas 2024: ~€0.11085. Vérifiez votre facture pour le taux actuel. Nécessaire aussi si vous envoyez des prix all-in."
               },
               "value": 0.11085,
               "attr": {
@@ -7907,10 +8035,10 @@
                 "fr": "Pourcentage TVA (%)"
               },
               "hint": {
-                "en": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations).",
-                "nl": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties).",
-                "de": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen).",
-                "fr": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations)."
+                "en": "VAT percentage applied to market price. Netherlands: 21% (standard), 9% (reduced rate for some situations). Also needed if you send all-in prices.",
+                "nl": "BTW-percentage toegepast op marktprijs. Nederland: 21% (standaard), 9% (verlaagd tarief voor sommige situaties). Ook nodig als u all-in prijzen stuurt.",
+                "de": "MwSt-Prozentsatz auf Marktpreis. Niederlande: 21% (Standard), 9% (ermäßigter Satz für einige Situationen). Auch nötig, wenn Sie All-in-Preise senden.",
+                "fr": "Pourcentage de TVA appliqué au prix du marché. Pays-Bas: 21% (standard), 9% (taux réduit pour certaines situations). Nécessaire aussi si vous envoyez des prix all-in."
               },
               "value": 21,
               "attr": {
@@ -8851,6 +8979,35 @@
         "fr": "Heure de début (HH:MM) du bloc de 4 heures le moins cher aujourd'hui."
       }
     },
+    "adlar_compressor_hours_total": {
+      "id": "adlar_compressor_hours_total",
+      "type": "number",
+      "title": {
+        "en": "Compressor running hours (total)",
+        "nl": "Draaiuren compressor (totaal)",
+        "de": "Kompressor-Betriebsstunden (gesamt)",
+        "fr": "Heures de marche du compresseur (total)"
+      },
+      "units": {
+        "en": "h",
+        "nl": "h",
+        "de": "h",
+        "fr": "h"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitle": {
+        "en": "Compressor running hours (total)",
+        "nl": "Draaiuren compressor (totaal)",
+        "de": "Kompressor-Betriebsstunden (gesamt)",
+        "fr": "Heures de marche du compresseur (total)"
+      },
+      "icon": "/assets/compressor-hours.svg",
+      "decimals": 1,
+      "min": 0
+    },
     "adlar_compressor_on": {
       "id": "adlar_compressor_on",
       "type": "boolean",
@@ -8883,6 +9040,35 @@
         "fr": "Activité du compresseur déduite de la fréquence réelle du compresseur dans le registre d’entrée 3-0079.",
         "de": "Kompressoraktivität abgeleitet aus der aktuellen Kompressorfrequenz in Eingangsregister 3-0079."
       }
+    },
+    "adlar_compressor_starts_total": {
+      "id": "adlar_compressor_starts_total",
+      "type": "number",
+      "title": {
+        "en": "Compressor starts (total)",
+        "nl": "Compressorstarts (totaal)",
+        "de": "Kompressorstarts (gesamt)",
+        "fr": "Démarrages du compresseur (total)"
+      },
+      "units": {
+        "en": "x",
+        "nl": "x",
+        "de": "x",
+        "fr": "x"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitle": {
+        "en": "Compressor starts (total)",
+        "nl": "Compressorstarts (totaal)",
+        "de": "Kompressorstarts (gesamt)",
+        "fr": "Démarrages du compresseur (total)"
+      },
+      "icon": "/assets/compressor-starts.svg",
+      "decimals": 0,
+      "min": 0
     },
     "adlar_connection_active": {
       "id": "adlar_connection_active",

@@ -93,7 +93,7 @@ for (const [name, ServiceClass] of drivers) {
 }
 
 test('forecast advice verifies the COP at the thermally feasible hour and tolerates missing temperatures', () => {
-  const service = new WeatherForecastService({ device: { getCapabilityValue: () => 9 } });
+  const service = new WeatherForecastService({ device: { getCapabilityValue: () => 9, homey: { __: (key) => key } } });
   const advice = (current, temperatures) => {
     service.forecast = { hourly: temperatures.map((temperature) => ({ temperature })) };
     return service.calculateAdvice(current);

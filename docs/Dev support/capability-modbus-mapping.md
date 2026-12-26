@@ -143,6 +143,7 @@ Deze registers worden gelezen en zijn zichtbaar in de dashboards, maar hebben ge
 |---|---|---|
 | Externe meetwaarden | `adlar_external_power`, `adlar_external_flow`, `adlar_external_ambient`, `adlar_external_solar_power`, `adlar_external_solar_radiation`, `adlar_external_wind_speed`, `adlar_external_indoor_temperature` | flow cards / weer- en externe sensorservices |
 | Laatst ontvangen externe waarden | `adlar_last_*_received`, `adlar_openmeteo_last_fetch` | flow cards / Open-Meteo service |
+| Compressorstarts en draaiuren | `adlar_compressor_starts_total`, `adlar_compressor_hours_total` | Afgeleid van de compressorfrequentie (3-79) en de ontdooistatus (3-38), met optionele startwaarden uit de apparaatinstellingen |
 | COP/SCOP en energie | `adlar_cop`, `adlar_cop_daily`, `adlar_cop_weekly`, `adlar_cop_monthly`, `adlar_scop`, `adlar_energy_cost_*`, `adlar_external_energy_*` | COP-, SCOP- en energy-tracking services |
 | Prijsoptimalisatie | `adlar_energy_price_*`, `adlar_price_forecast_*`, `adlar_cheapest_block_start`, `adlar_price_savings_potential`, `energy_prices_data` | energy price optimizer |
 | Adaptieve regeling en gebouwmodel | `adlar_simulated_target`, `adaptive_control_diagnostics`, `cop_optimizer_diagnostics`, `adlar_building_*`, `building_*` | adaptive/building services |

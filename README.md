@@ -45,6 +45,8 @@ This app gives Homey Pro local Modbus TCP access to an Adlar Castra / Aurora III
 
 - COP and SCOP based on Modbus power, water temperature delta and water flow
 - External power, flow, ambient, indoor temperature, energy prices, solar power, solar radiation and wind data can be supplied via flow cards
+- In the device settings under **Supplied prices**, select hourly or quarter-hourly input and market or all-in prices. Quarter-hour prices should start at the beginning of the current hour.
+- Compressor starts and running hours are tracked in Insights. Enter readings from before the app started counting under **Compressor counters**.
 - Threshold, alert and fault flow cards are available for monitored Modbus values
 
 ## Current Limitations

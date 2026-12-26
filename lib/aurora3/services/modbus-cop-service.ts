@@ -10,7 +10,7 @@ import {
   type COPCalculationResult,
   type COPDataSources,
 } from './cop-calculator';
-import { RollingCOPCalculator, type COPDataPoint } from '../../shared/services/rolling-cop-calculator';
+import { RollingCOPCalculator, toCOPSample } from '../../shared/services/rolling-cop-calculator';
 import { formatCopMethodDisabled, formatCopMethodDisplay } from '../../shared/utils/cop-method-display';
 import { SCOPCalculator, type COPMeasurement } from './scop-calculator';
 
@@ -24,7 +24,7 @@ interface ModbusCOPServiceOptions {
 }
 
 const COP_CAPABILITY_UPDATE_INTERVAL_MS = 5 * 60 * 1000;
-const ROLLING_COP_MEASUREMENT_INTERVAL_MS = 30 * 60 * 1000;
+const MIN_ROLLING_GAP_MS = 60 * 1000;
 const SCOP_MEASUREMENT_INTERVAL_MS = 60 * 60 * 1000;
 const SINGLE_PHASE_POWER_MODULE = 1;
 const THREE_PHASE_POWER_MODULE = 2;
@@ -46,6 +46,7 @@ export class ModbusCOPService {
   private readonly rollingCOP: RollingCOPCalculator;
   private readonly scopCalc: SCOPCalculator;
   private lastCapabilityUpdateMs = 0;
+  private lastRollingSaveMs = 0;
   private diagnostic: COPDiagnostic | null = null;
   private readonly pendingCOPData = new Map<COPStoreKey, object>();
   private copStoreWrite = Promise.resolve();
@@ -56,7 +57,6 @@ export class ModbusCOPService {
     return this.diagnostic;
   }
 
-  private lastRollingMeasurementMs = 0;
   private lastScopMeasurementMs = 0;
 
   constructor(options: ModbusCOPServiceOptions) {
@@ -82,7 +82,6 @@ export class ModbusCOPService {
       const rollingData = await this.device.getStoreValue('rolling_cop_data');
       if (rollingData) {
         this.rollingCOP.importData(rollingData);
-        this.lastRollingMeasurementMs = this.rollingCOP.exportData().dataPoints[0]?.timestamp ?? 0;
         this.logger('Restored rolling COP data');
       }
 
@@ -100,6 +99,17 @@ export class ModbusCOPService {
   }
 
   public save(): Promise<void> {
+    this.queueRollingCOP();
+    return this.flushPendingCOPData();
+  }
+
+  private queueRollingCOP(): void {
+    if (!this.rollingCOP.hasUnsavedData() || this.stopped) return;
+    this.pendingCOPData.set('rolling_cop_data', this.rollingCOP.exportData());
+    this.lastRollingSaveMs = Date.now();
+  }
+
+  private flushPendingCOPData(): Promise<void> {
     if (!this.pendingCOPData.size || this.stopped) return this.copStoreWrite;
 
     // A previous write may finish after a new sample. Only retire the value it wrote.
@@ -127,8 +137,9 @@ export class ModbusCOPService {
     if (this.stopped) return;
     const generation = ++this.snapshotGeneration;
     if (this.device.getSetting('cop_calculation_enabled') === false) {
+      this.recordRollingSample(null);
       this.clearCOPCapabilities(set);
-      await this.save();
+      await this.flushPendingCOPData();
       return;
     }
 
@@ -140,16 +151,19 @@ export class ModbusCOPService {
       set('adlar_cop_method', formatCopMethodDisplay({
         cop: 0, method: 'insufficient_data', confidence: 'low', isOutlier: false,
       }, (key) => this.device.homey.__(key)));
-      await this.save();
+      this.recordRollingSample(null);
+      this.maybeUpdateRollingCOPCapabilities(set);
+      await this.flushPendingCOPData();
       return;
     }
     const result = COPCalculator.calculateCOP(data, { enableOutlierDetection: true });
     const diagnostic = describeCOP(result, data);
+    this.recordRollingSample(toCOPSample(result, data));
     const methodDisplay = formatCopMethodDisplay(result, (key) => this.device.homey.__(key));
 
     if (diagnostic.quality === 'valid') {
       this.addCOPMeasurement(result, data, snap, diagnostic);
-      await this.save();
+      await this.flushPendingCOPData();
       if (this.stopped || generation !== this.snapshotGeneration || this.device.getSetting('cop_calculation_enabled') === false
         || this.pendingCOPData.has('latest_cop_measurement') || this.pendingCOPData.has('rolling_cop_data')) return;
       this.diagnostic = diagnostic;
@@ -162,7 +176,13 @@ export class ModbusCOPService {
     this.diagnostic = diagnostic;
     set('adlar_cop', diagnostic.acceptedCOP);
     set('adlar_cop_method', methodDisplay);
-    await this.save();
+    this.maybeUpdateRollingCOPCapabilities(set);
+    await this.flushPendingCOPData();
+  }
+
+  private recordRollingSample(sample: ReturnType<typeof toCOPSample>): void {
+    this.rollingCOP.addSample(sample, this.maxRollingGapMs());
+    if (Date.now() - this.lastRollingSaveMs >= COP_CAPABILITY_UPDATE_INTERVAL_MS) this.queueRollingCOP();
   }
 
   private clearCOPCapabilities(set: CapabilitySetter): void {
@@ -226,7 +246,7 @@ export class ModbusCOPService {
     const now = diagnostic.timestamp;
     const ambientTemperature = data.ambientTemperature ?? 0;
     const { method } = result;
-    const point: COPDataPoint = {
+    const point = {
       timestamp: now,
       cop: result.cop,
       method,
@@ -235,14 +255,7 @@ export class ModbusCOPService {
       thermalOutput: result.calculationDetails?.thermalOutput,
       ambientTemperature,
     };
-    // Persist the displayed measurement without increasing the rolling series' sample frequency.
     this.pendingCOPData.set('latest_cop_measurement', { point, diagnostic });
-
-    if (now - this.lastRollingMeasurementMs >= ROLLING_COP_MEASUREMENT_INTERVAL_MS) {
-      this.lastRollingMeasurementMs = now;
-      this.rollingCOP.addDataPoint(point);
-      this.pendingCOPData.set('rolling_cop_data', { dataPoints: [...this.rollingCOP.exportData().dataPoints] });
-    }
 
     if (!SCOP_SUPPORTED_METHODS.has(method as COPMeasurement['method'])) return;
     if (now - this.lastScopMeasurementMs < SCOP_MEASUREMENT_INTERVAL_MS) return;
@@ -272,20 +285,15 @@ export class ModbusCOPService {
     if (now - this.lastCapabilityUpdateMs < COP_CAPABILITY_UPDATE_INTERVAL_MS) return;
     this.lastCapabilityUpdateMs = now;
 
+    // An average that is not available (yet) is unknown, not the last known value
     const daily = this.rollingCOP.getDailyCOP();
-    if (daily) {
-      set('adlar_cop_daily', Number(daily.averageCOP.toFixed(2)));
-      const trend = this.rollingCOP.getTrendAnalysis(24);
-      if (trend) {
-        set('adlar_cop_trend', trend.trend);
-      }
-    }
-
-    const weekly = this.rollingCOP.getWeeklyCOP();
-    if (weekly) set('adlar_cop_weekly', Number(weekly.averageCOP.toFixed(2)));
-
     const monthly = this.rollingCOP.getMonthlyCOP();
-    if (monthly) set('adlar_cop_monthly', Number(monthly.averageCOP.toFixed(2)));
+    const trend = this.rollingCOP.getTrendAnalysis();
+    set('adlar_cop_daily', daily?.averageCOP ?? null);
+    set('adlar_cop_weekly', this.rollingCOP.getWeeklyCOP()?.averageCOP ?? null);
+    set('adlar_cop_monthly', monthly?.averageCOP ?? null);
+    set('adlar_cop_trend', trend?.trend ?? null);
+    this.rollingCOP.checkAndTriggerTrendChange(trend);
     this.rollingCOP.checkAndTriggerCOPChanges(daily?.averageCOP, monthly?.averageCOP);
 
     const scopResult = this.scopCalc.calculateSCOP();
@@ -293,6 +301,12 @@ export class ModbusCOPService {
       set('adlar_scop', Number(scopResult.scop.toFixed(2)));
       set('adlar_scop_quality', scopResult.dataQuality);
     }
+  }
+
+  /** A measurement counts until the next one; a longer interval set by the user is not a gap. */
+  private maxRollingGapMs(): number {
+    const interval = Number(this.device.getSetting('poll_superfast_s'));
+    return Math.max(MIN_ROLLING_GAP_MS, interval > 0 ? interval * 2000 : 0);
   }
 
   private inferPowerModuleType(

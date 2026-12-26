@@ -99,7 +99,8 @@
     "silent_level2_r290_only": "Leisemodus Stufe 2 ist nur bei R290-Wärmepumpen verfügbar.",
     "adaptive_setpoint_range": "Die maximale Wassertemperatur muss mindestens __gap__°C über der minimalen Wassertemperatur liegen.",
     "diy_curve_not_read": "Die DIY-Heizkurve (L28/L29) wurde noch nicht ausgelesen. Versuchen Sie es in einer Minute erneut.",
-    "diy_curve_unusable": "Die DIY-Heizkurve (L28/L29) ist nicht verwendbar: die Steigung L28 ist nicht negativ, oder die Werte liegen außerhalb der App-Kurve (20–65 °C bei −15 °C, 15–50 °C bei +15 °C)."
+    "diy_curve_unusable": "Die DIY-Heizkurve (L28/L29) ist nicht verwendbar: die Steigung L28 ist nicht negativ, oder die Werte liegen außerhalb der App-Kurve (20–65 °C bei −15 °C, 15–50 °C bei +15 °C).",
+    "indoor_temperature_zero": "Innentemperatur 0 °C abgelehnt: Das ist fast immer ein fehlender Messwert. Prüfen Sie den Sensor und den Flow oder die Automatisierung, die den Wert sendet."
   },
   "widget": {
     "live_operation": {
@@ -162,10 +163,16 @@
   "adaptive_control": {
     "indoor_unchanged_warn": "Die Innentemperatur hat seit 12 Stunden denselben Wert. Prüfen Sie den Sensor und den Flow, der den Wert sendet.",
     "indoor_unchanged_stale": "Die Innentemperatur hat sich seit 24 Stunden nicht geändert. Die adaptive Regelung korrigiert nicht mehr darauf und das Gebäudemodell lernt nicht mehr, bis ein anderer Wert eintrifft.",
-    "indoor_changed_again": "Die Innentemperatur ändert sich wieder. Die adaptive Regelung und das Gebäudemodell verwenden den Wert wieder."
+    "indoor_changed_again": "Die Innentemperatur ändert sich wieder. Die adaptive Regelung und das Gebäudemodell verwenden den Wert wieder.",
+    "not_started_no_indoor": "Die adaptive Regelung ist wieder ausgeschaltet: Es wurde noch keine Innentemperatur empfangen. Senden Sie diese zuerst mit 'Raumtemperatur an Wärmepumpe senden' und schalten Sie die Regelung danach ein.",
+    "not_started_no_setpoint": "Die adaptive Regelung ist wieder ausgeschaltet: Der Sollwert der Wärmepumpe wurde noch nicht ausgelesen. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+    "no_advice_no_indoor": "Es gibt keine Empfehlung für die Wassertemperatur: Es kommt keine Innentemperatur an. Prüfen Sie den Sensor und den Flow oder die Automatisierung mit 'Raumtemperatur an Wärmepumpe senden'.",
+    "no_advice_no_target": "Es gibt keine Empfehlung für die Wassertemperatur: 'Gewünschte Innentemperatur' ist nicht eingestellt. Stellen Sie 15 bis 25 °C ein."
   },
   "flow_notices": {
-    "savings_above_deprecated": "Die Bedingung 'Erkenntniseinsparungen sind über Schwellenwert' funktioniert nicht mehr: Sie ist immer falsch und umgekehrt ('sind nicht über') immer wahr. Entfernen Sie sie aus Ihren Flows."
+    "savings_above_deprecated": "Die Bedingung 'Erkenntniseinsparungen sind über Schwellenwert' funktioniert nicht mehr: Sie ist immer falsch und umgekehrt ('sind nicht über') immer wahr. Entfernen Sie sie aus Ihren Flows.",
+    "price_count_per_hour": "__count__ Energiepreise empfangen, obwohl 'Pro Stunde' gewählt ist. Sind es Viertelstundenpreise? Wählen Sie dann 'Pro Viertelstunde' unter 'Übermittelte Preise: Zeitraum' in den Einstellungen.",
+    "price_count_per_quarter": "__count__ Energiepreise empfangen, obwohl 'Pro Viertelstunde' gewählt ist; das ist keine ganze Anzahl von Stunden. Sind es Stundenpreise? Wählen Sie dann 'Pro Stunde' unter 'Übermittelte Preise: Zeitraum' in den Einstellungen. Lassen Sie die Liste sonst am Beginn der aktuellen Stunde beginnen."
   },
   "live_monitoring": {
     "not_available": "Nicht verfügbar: Port __port__ ist bereits belegt. Wählen Sie oben einen anderen Port.",
@@ -188,5 +195,10 @@
       "too_large": "Die Anfrage ist zu groß.",
       "invalid_request": "Ungültige Anfrage."
     }
+  },
+  "forecast_advice": {
+    "wait": "__hours__ Std. warten, __percent__ % effizienter bei __temperature__ °C",
+    "heat_now": "Jetzt heizen, in __hours__ Std. __percent__ % weniger effizient",
+    "no_benefit": "Kein Vorteil laut Prognose"
   }
 }
