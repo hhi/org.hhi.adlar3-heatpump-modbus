@@ -54,7 +54,7 @@ test('Modbus restores the last accepted COP and both series without onUninit', a
   const first = store.latest_cop_measurement.point;
   assert.equal(first.timestamp, now);
   assert.equal(values.adlar_cop, Number(first.cop.toFixed(2)));
-  assert.equal(store.rolling_cop_data.dataPoints.length, 1);
+  assert.equal(store.rolling_cop_data, undefined, 'the first sample has no measured duration yet');
   assert.equal(store.scop_data.dailyData[0][1].measurements.length, 1);
 
   now += 10_000;
@@ -63,11 +63,19 @@ test('Modbus restores the last accepted COP and both series without onUninit', a
   assert.equal(latest.point.timestamp, now);
   assert.notEqual(latest.point.cop, first.cop);
   assert.equal(values.adlar_cop, Number(latest.point.cop.toFixed(2)));
-  assert.deepEqual(store.rolling_cop_data.dataPoints, [first]);
+  assert.equal(store.rolling_cop_data.version, 2);
+  assert.equal(store.rolling_cop_data.hours[0][3], 10);
+  const firstStoredPeriod = structuredClone(store.rolling_cop_data);
+  for (let elapsed = 10; elapsed <= 310; elapsed += 10) {
+    now = first.timestamp + elapsed * 1000;
+    await running.processSnapshot(measurement, set); // eslint-disable-line no-await-in-loop
+  }
+  assert.notDeepEqual(store.rolling_cop_data, firstStoredPeriod);
+  assert.equal(store.rolling_cop_data.hours[0][3], 310);
 
   const restarted = new ModbusCOPService({ device });
   await restarted.restore();
-  assert.deepEqual(restarted.getCOPDiagnostic(), latest.diagnostic);
+  assert.deepEqual(restarted.getCOPDiagnostic(), store.latest_cop_measurement.diagnostic);
   assert.deepEqual(restarted.getRollingCOPCalculator().exportData(), store.rolling_cop_data);
 });
 

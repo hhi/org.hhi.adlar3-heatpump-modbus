@@ -1,4 +1,10 @@
 {
+  "3.18.0": {
+    "en": "New sensors count compressor starts and running hours, with configurable starting values, and daily, weekly and monthly COP now use total heat and electricity including defrosting. The app accepts quarter-hourly and all-in energy prices, uses the heat pump’s own heating curve for advice, and shows the current setpoint when no advice is available.",
+    "nl": "Nieuwe sensoren tellen compressorstarts en draaiuren met instelbare startwaarden en de dag-, week- en maand-COP worden berekend uit totale warmte en stroom, inclusief ontdooien. De app accepteert kwartierprijzen en all-inprijzen, gebruikt de stooklijn van de warmtepomp voor advies en toont het huidige setpoint als er nog geen advies is.",
+    "de": "Neue Sensoren zählen Kompressorstarts und Betriebsstunden mit einstellbaren Startwerten und der Tages-, Wochen- und Monats-COP wird aus der gesamten Wärme und dem gesamten Stromverbrauch einschließlich Abtauung berechnet. Die App akzeptiert Viertelstunden- und All-in-Preise, nutzt die Heizkurve der Wärmepumpe für Empfehlungen und zeigt ohne Empfehlung den aktuellen Sollwert.",
+    "fr": "De nouveaux capteurs comptent les démarrages et les heures de marche du compresseur avec des valeurs initiales réglables et les COP journalier, hebdomadaire et mensuel sont calculés à partir de la chaleur et de l’électricité totales, dégivrage compris. L’application accepte les tarifs par quart d’heure et tout compris, utilise la courbe de chauffe de la pompe à chaleur pour les conseils et affiche la consigne actuelle en l’absence de conseil."
+  },
   "3.16.8": {
     "en": "Changing values through live monitoring now requires the access code from the device settings, once per browser; viewing works without a code. A chosen value no longer jumps back to the old one for a moment.",
     "nl": "Voor het wijzigen van waarden via live monitoring is nu de toegangscode uit de apparaatinstellingen nodig, één keer per browser; meekijken kan zonder code. Een gekozen waarde springt daar niet meer even terug naar de oude stand.",
