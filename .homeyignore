@@ -12,3 +12,7 @@ test/*
 tmp/
 tsconfig.eslint.json
 **/* 2.*
+ADR/*
+GEMINI.md
+test-network-stability.sh
+launch.json
