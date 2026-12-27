@@ -14,7 +14,7 @@ Aktueller Stand der Implementierung
 
 Voraussetzungen
 
-- Homey Pro mit Firmware 12.2.0 oder neuer
+- Homey Pro mit Firmware 12.3.0 oder neuer
 - Adlar Castra / Aurora III Waermepumpe mit Modbus/RS485-Anschluss
 - Modbus-TCP-Gateway wie ein Elfin EW11A
 

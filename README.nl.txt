@@ -14,7 +14,7 @@ Huidige status van de implementatie
 
 Vereisten
 
-- Homey Pro met firmware 12.2.0 of nieuwer
+- Homey Pro met firmware 12.3.0 of nieuwer
 - Adlar Castra / Aurora III warmtepomp met Modbus/RS485-aansluiting
 - Modbus TCP-gateway zoals een Elfin EW11A
 

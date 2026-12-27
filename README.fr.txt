@@ -14,7 +14,7 @@ Etat actuel de l'implementation
 
 Prerequis
 
-- Homey Pro avec le firmware 12.2.0 ou plus recent
+- Homey Pro avec le firmware 12.3.0 ou plus recent
 - Pompe a chaleur Adlar Castra / Aurora III avec connexion Modbus/RS485
 - Passerelle Modbus TCP comme un Elfin EW11A
 

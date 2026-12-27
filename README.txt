@@ -14,7 +14,7 @@ Current implementation status
 
 Requirements
 
-- Homey Pro with firmware 12.2.0 or newer
+- Homey Pro with firmware 12.3.0 or newer
 - Adlar Castra / Aurora III heat pump with Modbus/RS485 connection
 - Modbus TCP gateway such as an Elfin EW11A
 
