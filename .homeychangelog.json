@@ -1,9 +1,9 @@
 {
   "3.19.0": {
-    "en": "New sensors show the heat output, the total delivered heat and the compressor starts of the last 24 hours. A sensor and Flow cards now show when the heat pump returns oil to the compressor.",
-    "nl": "Nieuwe sensoren tonen de warmteafgifte, de totaal geleverde warmte en de compressorstarts van de afgelopen 24 uur. Een sensor en flowkaarten laten nu zien wanneer de warmtepomp olie terugvoert naar de compressor.",
-    "de": "Neue Sensoren zeigen die Wärmeabgabe, die insgesamt gelieferte Wärme und die Kompressorstarts der letzten 24 Stunden. Ein Sensor und Flow-Karten zeigen jetzt, wann die Wärmepumpe Öl zum Kompressor zurückführt.",
-    "fr": "De nouveaux capteurs affichent la puissance thermique, la chaleur totale fournie et les démarrages du compresseur des dernières 24 heures. Un capteur et des cartes Flow indiquent désormais quand la pompe à chaleur ramène l’huile vers le compresseur."
+    "en": "New sensors show the heat output, the total delivered heat and the compressor starts of the last 24 hours. A sensor, live monitoring, the widget and Flow cards now show when the heat pump returns oil to the compressor.",
+    "nl": "Nieuwe sensoren tonen de warmteafgifte, de totaal geleverde warmte en de compressorstarts van de afgelopen 24 uur. Een sensor, live monitoring, de widget en flowkaarten laten nu zien wanneer de warmtepomp olie terugvoert naar de compressor.",
+    "de": "Neue Sensoren zeigen die Wärmeabgabe, die insgesamt gelieferte Wärme und die Kompressorstarts der letzten 24 Stunden. Ein Sensor, das Live-Monitoring, das Widget und Flow-Karten zeigen jetzt, wann die Wärmepumpe Öl zum Kompressor zurückführt.",
+    "fr": "De nouveaux capteurs affichent la puissance thermique, la chaleur totale fournie et les démarrages du compresseur des dernières 24 heures. Un capteur, la surveillance en direct, le widget et des cartes Flow indiquent désormais quand la pompe à chaleur ramène l’huile vers le compresseur."
   },
   "3.18.0": {
     "en": "New sensors count compressor starts and running hours, with configurable starting values, and daily, weekly and monthly COP now use total heat and electricity including defrosting. The app accepts quarter-hourly and all-in energy prices, uses the heat pump’s own heating curve for advice, and shows the current setpoint when no advice is available.",
