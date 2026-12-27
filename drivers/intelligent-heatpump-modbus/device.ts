@@ -16,6 +16,8 @@ import {
   ACCESS_CODE_RENEW_SETTING, ACCESS_CODE_SETTING, ensureAccessCode,
 } from '../../lib/shared/dashboard-access';
 import { COMPRESSOR_COUNTER_CAPABILITIES, CompressorTracker } from '../../lib/shared/compressor-tracker';
+import { THERMAL_POWER } from '../../lib/shared/water-heat';
+import { OIL_RETURN_STATE, OilReturnTracker } from '../../lib/shared/oil-return-tracker';
 import { DEFAULT_MAX_GAP_MS } from '../../lib/shared/compressor-counters';
 import { updateLiveMonitoringAddress } from '../../lib/shared/live-monitoring-address';
 import { Aurora3AppHost } from '../../lib/aurora3/types/app-host';
@@ -51,6 +53,8 @@ const DRIVER_COMPOSE_CAPABILITIES = [
   'adlar_mode',
   'adlar_state_compressor_state',
   ...COMPRESSOR_COUNTER_CAPABILITIES,
+  THERMAL_POWER,
+  OIL_RETURN_STATE,
   'adlar_state_defrost_state',
   'adlar_antifreeze',
   'adlar_sterilization',
@@ -187,6 +191,17 @@ class Aurora3ModbusDevice extends Homey.Device {
   private logger!: Logger;
   private copService: ModbusCOPService | null = null;
   private readonly compressorTracker = new CompressorTracker(this, (message, error) => this.logger.warn(message, error));
+  private readonly oilReturnTracker = new OilReturnTracker({
+    show: (active) => {
+      if (!this.hasCapability(OIL_RETURN_STATE)) return;
+      this.setCapabilityValue(OIL_RETURN_STATE, active)
+        .catch((error: unknown) => this.logger.warn(`Failed to update ${OIL_RETURN_STATE}:`, error));
+    },
+    trigger: (cardId) => {
+      this.triggerFlowCard(cardId, {}).catch(() => {});
+    },
+  });
+
   private readonly externalDataTimestamps = new Map<string, number>();
   private internalPowerZeroSamples = 0;
   private internalPowerZeroLogged = false;
@@ -696,6 +711,11 @@ class Aurora3ModbusDevice extends Homey.Device {
       set('adlar_state_compressor_state', snap.status.compressorOn);
       set('adlar_state_defrost_state', snap.status.defrosting);
     }
+    // Only the superfast group reads the status register; another snapshot repeats the previous value
+    if (source === 'superfast') {
+      const { poll_superfast_s: superfast } = this.getSettings() as DeviceSettings;
+      this.oilReturnTracker.observe(snap.status.oilReturn, Math.max(DEFAULT_MAX_GAP_MS, 3 * 1000 * (superfast ?? 5)));
+    }
 
     // adlar_fault_shutdown en alarm_generic zijn gebaseerd op faultregisters (adr. 90-101),
     // die alleen bij de medium-poll worden ingelezen.
@@ -842,6 +862,7 @@ class Aurora3ModbusDevice extends Homey.Device {
 
   private _initCOPCalculators(): void {
     this.copService = new ModbusCOPService({
+      onHeat: (heatWh) => this.compressorTracker.addHeat(heatWh),
       isExternalCapabilityFresh: (cap) => {
         const timestamp = this.getExternalDataTimestamp(cap);
         return timestamp > 0 && Date.now() - timestamp <= DeviceConstants.EXTERNAL_DATA_TTL_MS;
