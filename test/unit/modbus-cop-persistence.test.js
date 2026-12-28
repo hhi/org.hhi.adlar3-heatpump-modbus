@@ -17,6 +17,7 @@ const measurement = {
     aanvoerTA: { value: 34 },
     waterFlow: { value: 18, unit: 'L/min' },
     compRunningFreq: { value: 45 },
+    ambientT4: { value: 5 },
   },
 };
 
