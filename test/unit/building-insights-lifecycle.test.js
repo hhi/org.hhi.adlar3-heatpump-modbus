@@ -1,6 +1,6 @@
 /**
  * Timer lifecycle of BuildingInsightsService (ADR-062 A7, review addendum A7).
- * Runs against the compiled insights service of all three drivers.
+ * Runs against the compiled insights service of the Aurora III driver.
  */
 
 'use strict';
