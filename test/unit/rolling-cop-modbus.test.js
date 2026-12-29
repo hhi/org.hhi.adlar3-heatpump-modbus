@@ -90,6 +90,22 @@ test('Aurora III: a long reading interval set by the user counts in full', async
   assert.equal(service.getRollingCOPCalculator().getDailyCOP().runtimeHours, 1);
 });
 
+test('Aurora III: SCOP follows the COP over the whole hour, not that just after a start', async (context) => {
+  const { capabilities, run } = start(context);
+  capabilities.adlar_external_ambient = 5;
+  /* eslint-disable no-await-in-loop */
+  for (let cycle = 0; cycle < 8; cycle++) {
+    await run(1, { outlet: 31 });
+    await run(39, { outlet: 35 });
+    await run(50, { frequency: 0 });
+  }
+  /* eslint-enable no-await-in-loop */
+  await run(6, { frequency: 0 });
+  assert.ok(capabilities.adlar_cop_daily > 5, String(capabilities.adlar_cop_daily));
+  assert.ok(Math.abs(capabilities.adlar_scop - capabilities.adlar_cop_daily) < 0.1,
+    `SCOP ${capabilities.adlar_scop}, daily COP ${capabilities.adlar_cop_daily}`);
+});
+
 test('Aurora III: heat output and delivered heat', async (context) => {
   const { capabilities, run, heat } = start(context);
   await run(60);
