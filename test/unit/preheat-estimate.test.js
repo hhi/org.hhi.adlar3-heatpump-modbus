@@ -241,7 +241,7 @@ for (const [name, Service] of [['Aurora III', Aurora3BuildingModel]]) {
     const ctx = {
       powerHistory,
       device: mockDevice({}, -2),
-      getStableModel: () => ({ C: 15, UA: 0.25, pInt: 0.4 }), // G19: the median model over the past week
+      getPreHeatModel: () => ({ C: 15, UA: 0.25, pInt: 0.4 }), // G19: the model averaged over the past day
     };
     assert.deepStrictEqual(Service.prototype.getPreHeatConditions.call(ctx), {
       UA: 0.25, pInt: 0.4, outdoorTemp: -2, maxHeatingPowerKw: 7,
