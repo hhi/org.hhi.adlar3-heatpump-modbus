@@ -197,6 +197,264 @@
       "invalid_request": "Ungültige Anfrage."
     }
   },
+  "charts": {
+    "title": "Diagramme",
+    "subtitle": "Messwerte von __name__ der letzten 31 Tage. Die App speichert je 5 Minuten den niedrigsten, den durchschnittlichen und den höchsten Wert.",
+    "since": "Die Aufzeichnung beginnt am __time__.",
+    "loading": "Messwerte werden geladen…",
+    "messages": {
+      "off": "Die App zeichnet derzeit keine Messwerte auf. Schalten Sie in Homey in den Einstellungen der Wärmepumpe „Messwerte aufzeichnen“ ein.",
+      "empty": "Es gibt noch keine Messwerte. Die ersten erscheinen hier wenige Minuten, nachdem die Wärmepumpe verbunden ist.",
+      "failed": "Die Messwerte können derzeit nicht geladen werden. Die Seite versucht es in einer Minute erneut.",
+      "stale": "Die Aktualisierung funktioniert derzeit nicht. Dies sind die Messwerte bis __time__.",
+      "noSeries": "Wählen Sie oben eine Ansicht oder mindestens eine Reihe."
+    },
+    "controls": {
+      "period": "Zeitraum",
+      "view": "Ansicht",
+      "previous": "Früherer Zeitraum",
+      "next": "Späterer Zeitraum",
+      "zoomOut": "Verkleinern",
+      "back": "Zurück",
+      "csv": "CSV speichern",
+      "choose": "Reihen selbst wählen",
+      "band": "Niedrigsten und höchsten Wert anzeigen",
+      "device": "Wärmepumpe"
+    },
+    "periods": [
+      "6 Stunden",
+      "24 Stunden",
+      "3 Tage",
+      "7 Tage",
+      "31 Tage"
+    ],
+    "hint": "Ziehen Sie über das Diagramm, um hineinzuzoomen. Zeigen Sie auf einen Zeitpunkt für die Werte; klicken oder tippen Sie, um ihn zu markieren, zuerst A und dann B. Die Schaltflächen über dem Diagramm sind geänderte Einstellungen.",
+    "chartLabel": "Diagramme. Mit den Pfeiltasten links und rechts lesen Sie die Werte pro Zeitpunkt; mit den Tasten A und B markieren Sie einen Zeitpunkt.",
+    "resolution": "ein Punkt je __duration__",
+    "minutes": "__n__ Minuten",
+    "hours": "__n__ Stunden",
+    "views": {
+      "overview": "Übersicht",
+      "refrigerant": "Kältekreis",
+      "control": "Regelung",
+      "costs": "Kosten"
+    },
+    "notes": {
+      "refrigerant": "Kondensation und Verdampfung sind die Sättigungstemperaturen bei hohem und niedrigem Druck. Aurora I und II melden diese Temperaturen, nicht den Druck.",
+      "pressure": "Aurora III meldet den Druck. Die Skalierung ist noch nicht durch eine Messung bestätigt: Nutzen Sie die Linien für den Verlauf, nicht für den genauen Wert.",
+      "control": "Die Heizkurve und die Korrektur mit ihrem P- und I-Anteil gibt es nur bei der positionellen Regelung.",
+      "costs": "Die Kosten sind der Verbrauch mal dem Preis zu diesem Zeitpunkt."
+    },
+    "series": {
+      "supply": "Vorlauf",
+      "return": "Rücklauf",
+      "indoor": "Innen",
+      "indoorTarget": "Gewünscht innen",
+      "dhw": "Warmwasser",
+      "outdoor": "Außen",
+      "compressor": "Kompressor",
+      "compressorTarget": "Sollfrequenz",
+      "fan": "Lüfter",
+      "heatPower": "Wärme",
+      "power": "Strom",
+      "cop": "COP",
+      "flow": "Wasserdurchfluss",
+      "pumpPwm": "Pumpe",
+      "discharge": "Heißgas",
+      "condensation": "Kondensation",
+      "suction": "Sauggas",
+      "evaporation": "Verdampfung",
+      "outerCoil": "Außenwärmetauscher",
+      "highPressure": "Hochdruck",
+      "lowPressure": "Niederdruck",
+      "eev": "EEV",
+      "evi": "EVI",
+      "curve": "Heizkurve",
+      "advice": "Empfohlener Vorlauf",
+      "correction": "Korrektur",
+      "proportional": "P-Anteil",
+      "integral": "I-Anteil",
+      "price": "Strompreis",
+      "cost": "Kosten"
+    },
+    "panels": {
+      "temperature": "Temperatur (°C)",
+      "control": "Vorlauf laut Regelung (°C)",
+      "correction": "Korrektur der Heizkurve (°C)",
+      "frequency": "Kompressor und Lüfter (Hz)",
+      "compressor": "Kompressor (Hz)",
+      "fan": "Lüfter (Umdrehungen pro Minute)",
+      "refrigerant": "Kältekreis (°C)",
+      "pressure": "Druck (kPa)",
+      "valves": "Expansionsventile (Schritte)",
+      "power": "Leistung (kW)",
+      "cop": "COP",
+      "flow": "Wasserdurchfluss (L/min)",
+      "pump": "Pumpenansteuerung (%)",
+      "price": "Strompreis (€ je kWh)",
+      "cost": "Stromkosten (€ je Stunde)"
+    },
+    "units": {
+      "steps": "Schritte",
+      "rpm": "U/min",
+      "perHour": "je Stunde",
+      "perKwh": "je kWh"
+    },
+    "range": "__low__ bis __high__",
+    "notMeasured": "Nicht gemessen",
+    "totals": {
+      "title": "Dieser Zeitraum",
+      "heat": "Wärme",
+      "energy": "Strom",
+      "cop": "COP",
+      "cost": "Stromkosten",
+      "price": "Durchschnittspreis je kWh",
+      "starts": "Kompressorstarts",
+      "runtime": "Kompressorlaufzeit",
+      "defrosting": "Abtauen",
+      "outdoor": "Außen, Durchschnitt",
+      "measured": "Gemessen"
+    },
+    "days": {
+      "title": "Pro Tag",
+      "hint": "Klicken Sie auf einen Tag, um ihn im Diagramm zu sehen. „Gemessen“ ist der Teil des Tages, in dem die App Messwerte erhielt; die Summen eines Tages unter 100 % sind zu niedrig.",
+      "day": "Tag"
+    },
+    "csv": {
+      "time": "Zeit",
+      "utc": "Zeit (UTC)",
+      "measured": "Gemessen (s)",
+      "min": "niedrigster",
+      "average": "Durchschnitt",
+      "max": "höchster",
+      "energy": "Strom (kWh)",
+      "heat": "Wärme (kWh)",
+      "cost": "Kosten (€)",
+      "starts": "Kompressorstarts",
+      "runtime": "Kompressorlaufzeit (s)",
+      "defrosting": "Abtauen (Anteil der Zeit)"
+    },
+    "settings": {
+      "moments": {
+        "title": "Zwei Zeitpunkte vergleichen",
+        "clear": "A und B löschen",
+        "empty": "Klicken oder tippen Sie ins Diagramm, um Zeitpunkt A zu markieren, und noch einmal für Zeitpunkt B. Hier stehen dann die Messwerte und Einstellungen beider Zeitpunkte nebeneinander.",
+        "needB": "Markieren Sie auch Zeitpunkt B, um Unterschiede zu sehen.",
+        "difference": "Unterschied",
+        "other": "anders",
+        "measured": "Messwerte, Durchschnitt über 5 Minuten",
+        "settings": "Einstellungen",
+        "equal": "Alle bekannten Einstellungen sind zu beiden Zeitpunkten gleich.",
+        "showAll": "Alle __n__ Einstellungen anzeigen",
+        "showChanged": "Nur Unterschiede anzeigen"
+      },
+      "effect": {
+        "title": "Vor und nach einer Änderung",
+        "empty": "Wählen Sie eine geänderte Einstellung, um den Zeitraum davor und danach zu vergleichen.",
+        "tooShort": "Vor oder nach dieser Änderung wurde noch keine Stunde gemessen. Danach steht hier der Vergleich.",
+        "before": "__span__ davor",
+        "after": "__span__ danach",
+        "days": "__n__ Tage",
+        "day": "1 Tag",
+        "frequency": "Kompressorfrequenz im Betrieb",
+        "supply": "Vorlauf im Betrieb",
+        "weather": "Draußen betrug der Unterschied __difference__. Ein Teil der Änderung kann am Wetter liegen.",
+        "also": "In diesem Zeitraum wurde auch geändert: __settings__.",
+        "gaps": "Nicht alles wurde gemessen. Summen wie Strom und Wärme sind dann zu niedrig; der COP bleibt brauchbar."
+      },
+      "changes": {
+        "title": "Geänderte Einstellungen",
+        "hint": "Die Zeit ist der Moment, in dem die App die Änderung bemerkt hat: einige Minuten später, oder nach einer Unterbrechung, sobald die Verbindung wieder bestand. „Außerhalb der App“ ist zum Beispiel das Bedienfeld, die Wärmepumpe selbst oder eine andere Verbindung.",
+        "none": "Seit __time__ wurde keine Einstellung geändert.",
+        "noneChosen": "Die gewählten Einstellungen wurden seit __time__ nicht geändert.",
+        "unknown": "Die Einstellungen wurden noch nicht gelesen.",
+        "automatic": "Auch automatische Anpassungen der Solltemperatur anzeigen (__n__)",
+        "time": "Zeit",
+        "setting": "Einstellung",
+        "change": "Änderung",
+        "origin": "Durch",
+        "more": "Weitere __n__ anzeigen",
+        "marker": "__time__: __setting__ von __from__ auf __to__"
+      },
+      "current": {
+        "title": "Aktuelle Einstellungen",
+        "time": "Stand: __time__.",
+        "hint": "Klicken Sie auf eine Einstellung, um ihren Verlauf im Diagramm zu zeigen, höchstens vier. Ändern ist hier nicht möglich.",
+        "range": "__min__ bis __max__",
+        "last": "__time__: war __from__",
+        "changed": "__n__ geändert",
+        "count": "__n__× geändert"
+      },
+      "search": {
+        "placeholder": "Nach Nummer, Name oder Adresse suchen",
+        "label": "Einstellung suchen",
+        "chosen": "Gewählte Einstellungen, im Diagramm",
+        "none": "Keine Einstellung gefunden.",
+        "full": "Sie haben bereits vier gewählt. Entfernen Sie zuerst eine.",
+        "remove": "__setting__ nicht mehr anzeigen",
+        "show": "Zum Diagramm"
+      },
+      "origins": {
+        "flow": "Flow",
+        "capability": "Bedienung in Homey",
+        "adaptive": "Adaptive Regelung",
+        "dashboard": "Live-Monitoring",
+        "settings": "Einstellungen in Homey",
+        "app": "Diese App",
+        "pump-adjusted": "Wärmepumpe hat den Wert angepasst",
+        "external": "Außerhalb der App",
+        "external-offline": "Außerhalb der App, während einer Unterbrechung",
+        "unknown": "Unbekannt"
+      },
+      "groups": {
+        "operation": "Bedienung",
+        "dhw": "Warmwasser und Zusatzheizung",
+        "zone1": "Zone 1",
+        "zone2": "Zone 2"
+      },
+      "names": {
+        "4-2100": "Betriebsmodus",
+        "4-2101": "Zonen ein/aus",
+        "4-2102": "Warmwasserfunktion",
+        "4-2103.3": "Erzwungene elektrische Zusatzheizung",
+        "4-2103.4": "Leisemodus",
+        "4-2103.6": "Desinfektionsfunktion",
+        "4-2105": "Solltemperatur Warmwasser",
+        "4-2106": "Zone 1, Solltemperatur Kühlen",
+        "4-2107": "Zone 1, Solltemperatur Heizen",
+        "4-2108": "Zone 1, Solltemperatur Kühlen im Automatikbetrieb",
+        "4-2109": "Zone 1, Solltemperatur Heizen im Automatikbetrieb",
+        "4-2110": "Zone 2, Solltemperatur Kühlen",
+        "4-2111": "Zone 2, Solltemperatur Heizen",
+        "4-2112": "Zone 2, Solltemperatur Kühlen im Automatikbetrieb",
+        "4-2113": "Zone 2, Solltemperatur Heizen im Automatikbetrieb",
+        "4-2114": "Sollwert Raumtemperatur"
+      },
+      "options": {
+        "offOn": {
+          "0": "aus",
+          "1": "ein"
+        },
+        "hvacMode": {
+          "0": "aus",
+          "1": "Kühlen",
+          "2": "Heizen",
+          "4": "Automatik"
+        },
+        "zones": {
+          "0": "alle Zonen aus",
+          "1": "Zone 1 ein",
+          "2": "Zone 2 ein",
+          "3": "beide Zonen ein"
+        },
+        "silent": {
+          "0": "aus",
+          "1": "Stufe 1",
+          "2": "Stufe 2"
+        }
+      }
+    }
+  },
   "forecast_advice": {
     "wait": "__hours__ Std. warten, __percent__ % effizienter bei __temperature__ °C",
     "heat_now": "Jetzt heizen, in __hours__ Std. __percent__ % weniger effizient",

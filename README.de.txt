@@ -72,6 +72,8 @@ Oeffnen Sie die Dashboards mit einem Browser im selben lokalen Netzwerk wie Home
 - http://<homey-ip>:8090/live - Live-Capability-Dashboard, gruppiert nach Status, Sollwerten, Sensoren, Leistung, Performance und Diagnostik
 - http://<homey-ip>:8090/expert - Experten-Dashboard mit Modbus-Adressen, P/L-Parameter-IDs und Live-Lese-/Schreibwerkzeugen
 - http://<homey-ip>:8090/changelog - Register Change Log mit Aenderungszaehlern, Intervallen und Pollgruppen-Empfehlungen pro Register
+- http://<homey-ip>:8090/grafieken - Diagramme der letzten 31 Tage, mit den aktuellen und geaenderten Einstellungen, Tagessummen und Speichern als CSV
+- http://<homey-ip>:8090/processchema - Live-Prozessschema
 
 Das Ansehen erfordert keinen Code. Zum Anpassen eines Wertes geben Sie einmal pro Browser den Zugangscode ein. Homey zeigt ihn in den Einstellungen unter Zugangscode Live-Monitoring.
 

@@ -197,6 +197,264 @@
       "invalid_request": "Requête non valide."
     }
   },
+  "charts": {
+    "title": "Graphiques",
+    "subtitle": "Valeurs mesurées de __name__ des 31 derniers jours. L’application conserve toutes les 5 minutes la valeur la plus basse, la moyenne et la plus haute.",
+    "since": "L’enregistrement commence le __time__.",
+    "loading": "Chargement des valeurs mesurées…",
+    "messages": {
+      "off": "L’application n’enregistre pas de valeurs mesurées pour le moment. Activez « Enregistrer les valeurs mesurées » dans les réglages de la pompe à chaleur dans Homey.",
+      "empty": "Il n’y a pas encore de valeurs mesurées. Les premières apparaissent ici quelques minutes après la connexion de la pompe à chaleur.",
+      "failed": "Les valeurs mesurées ne peuvent pas être chargées pour le moment. La page réessaie dans une minute.",
+      "stale": "La mise à jour ne fonctionne pas pour le moment. Voici les valeurs mesurées jusqu’au __time__.",
+      "noSeries": "Choisissez ci-dessus une vue ou au moins une série."
+    },
+    "controls": {
+      "period": "Période",
+      "view": "Vue",
+      "previous": "Période précédente",
+      "next": "Période suivante",
+      "zoomOut": "Dézoomer",
+      "back": "Revenir",
+      "csv": "Enregistrer en CSV",
+      "choose": "Choisir les séries",
+      "band": "Afficher la valeur la plus basse et la plus haute",
+      "device": "Pompe à chaleur"
+    },
+    "periods": [
+      "6 heures",
+      "24 heures",
+      "3 jours",
+      "7 jours",
+      "31 jours"
+    ],
+    "hint": "Faites glisser sur le graphique pour zoomer. Pointez un instant pour voir ses valeurs ; cliquez ou touchez pour le marquer, d’abord A puis B. Les boutons au-dessus du graphique sont des réglages modifiés.",
+    "chartLabel": "Graphiques. Avec les flèches gauche et droite, vous lisez les valeurs par instant ; les touches A et B marquent un instant.",
+    "resolution": "un point par __duration__",
+    "minutes": "__n__ minutes",
+    "hours": "__n__ heures",
+    "views": {
+      "overview": "Aperçu",
+      "refrigerant": "Circuit frigorifique",
+      "control": "Régulation",
+      "costs": "Coûts"
+    },
+    "notes": {
+      "refrigerant": "La condensation et l’évaporation sont les températures de saturation à haute et à basse pression. Aurora I et II transmettent ces températures, pas la pression.",
+      "pressure": "Aurora III transmet la pression. Son échelle n’a pas encore été confirmée par une mesure : utilisez les courbes pour l’évolution, pas pour la valeur exacte.",
+      "control": "La courbe de chauffe et la correction avec ses parts P et I n’existent qu’avec la régulation positionnelle.",
+      "costs": "Les coûts sont la consommation multipliée par le prix du moment."
+    },
+    "series": {
+      "supply": "Départ",
+      "return": "Retour",
+      "indoor": "Intérieur",
+      "indoorTarget": "Intérieur souhaité",
+      "dhw": "Eau chaude",
+      "outdoor": "Extérieur",
+      "compressor": "Compresseur",
+      "compressorTarget": "Fréquence cible",
+      "fan": "Ventilateur",
+      "heatPower": "Chaleur",
+      "power": "Électricité",
+      "cop": "COP",
+      "flow": "Débit d’eau",
+      "pumpPwm": "Pompe",
+      "discharge": "Gaz de refoulement",
+      "condensation": "Condensation",
+      "suction": "Gaz d’aspiration",
+      "evaporation": "Évaporation",
+      "outerCoil": "Échangeur extérieur",
+      "highPressure": "Haute pression",
+      "lowPressure": "Basse pression",
+      "eev": "EEV",
+      "evi": "EVI",
+      "curve": "Courbe de chauffe",
+      "advice": "Départ conseillé",
+      "correction": "Correction",
+      "proportional": "Part P",
+      "integral": "Part I",
+      "price": "Prix de l’électricité",
+      "cost": "Coûts"
+    },
+    "panels": {
+      "temperature": "Température (°C)",
+      "control": "Départ selon la régulation (°C)",
+      "correction": "Correction de la courbe de chauffe (°C)",
+      "frequency": "Compresseur et ventilateur (Hz)",
+      "compressor": "Compresseur (Hz)",
+      "fan": "Ventilateur (tours par minute)",
+      "refrigerant": "Circuit frigorifique (°C)",
+      "pressure": "Pression (kPa)",
+      "valves": "Détendeurs (pas)",
+      "power": "Puissance (kW)",
+      "cop": "COP",
+      "flow": "Débit d’eau (L/min)",
+      "pump": "Commande de la pompe (%)",
+      "price": "Prix de l’électricité (€ par kWh)",
+      "cost": "Coûts de l’électricité (€ par heure)"
+    },
+    "units": {
+      "steps": "pas",
+      "rpm": "tr/min",
+      "perHour": "par heure",
+      "perKwh": "par kWh"
+    },
+    "range": "__low__ à __high__",
+    "notMeasured": "Non mesuré",
+    "totals": {
+      "title": "Cette période",
+      "heat": "Chaleur",
+      "energy": "Électricité",
+      "cop": "COP",
+      "cost": "Coûts de l’électricité",
+      "price": "Prix moyen par kWh",
+      "starts": "Démarrages du compresseur",
+      "runtime": "Heures de marche du compresseur",
+      "defrosting": "Dégivrage",
+      "outdoor": "Extérieur, moyenne",
+      "measured": "Mesuré"
+    },
+    "days": {
+      "title": "Par jour",
+      "hint": "Cliquez sur un jour pour le voir dans le graphique. « Mesuré » est la part du jour pendant laquelle l’application a reçu des valeurs ; les totaux d’un jour sous 100 % sont trop bas.",
+      "day": "Jour"
+    },
+    "csv": {
+      "time": "Heure",
+      "utc": "Heure (UTC)",
+      "measured": "Mesuré (s)",
+      "min": "minimum",
+      "average": "moyenne",
+      "max": "maximum",
+      "energy": "Électricité (kWh)",
+      "heat": "Chaleur (kWh)",
+      "cost": "Coûts (€)",
+      "starts": "Démarrages du compresseur",
+      "runtime": "Durée de marche du compresseur (s)",
+      "defrosting": "Dégivrage (part du temps)"
+    },
+    "settings": {
+      "moments": {
+        "title": "Comparer deux instants",
+        "clear": "Effacer A et B",
+        "empty": "Cliquez ou touchez le graphique pour marquer l’instant A, puis encore une fois pour l’instant B. Les valeurs mesurées et les réglages des deux instants s’affichent alors ici côte à côte.",
+        "needB": "Marquez aussi l’instant B pour voir les différences.",
+        "difference": "Différence",
+        "other": "différent",
+        "measured": "Valeurs mesurées, moyenne sur 5 minutes",
+        "settings": "Réglages",
+        "equal": "Tous les réglages connus sont identiques aux deux instants.",
+        "showAll": "Afficher les __n__ réglages",
+        "showChanged": "Afficher seulement les différences"
+      },
+      "effect": {
+        "title": "Avant et après une modification",
+        "empty": "Choisissez un réglage modifié pour comparer la période avant et après.",
+        "tooShort": "Moins d’une heure a été mesurée avant ou après cette modification. Ensuite, la comparaison s’affiche ici.",
+        "before": "__span__ avant",
+        "after": "__span__ après",
+        "days": "__n__ jours",
+        "day": "1 jour",
+        "frequency": "Fréquence du compresseur en marche",
+        "supply": "Départ en marche",
+        "weather": "Dehors, l’écart était de __difference__. Une partie du changement peut venir de la météo.",
+        "also": "Également modifié pendant cette période : __settings__.",
+        "gaps": "Tout n’a pas été mesuré. Les totaux comme l’électricité et la chaleur sont alors trop bas ; le COP reste utilisable."
+      },
+      "changes": {
+        "title": "Réglages modifiés",
+        "hint": "L’heure est le moment où l’application a vu la modification : quelques minutes plus tard, ou après une interruption dès que la connexion était rétablie. « Hors de l’application » désigne par exemple le panneau de commande, la pompe à chaleur elle-même ou une autre connexion.",
+        "none": "Aucun réglage n’a été modifié depuis __time__.",
+        "noneChosen": "Les réglages choisis n’ont pas été modifiés depuis __time__.",
+        "unknown": "Les réglages n’ont pas encore été lus.",
+        "automatic": "Afficher aussi les ajustements automatiques de la température de consigne (__n__)",
+        "time": "Heure",
+        "setting": "Réglage",
+        "change": "Modification",
+        "origin": "Par",
+        "more": "Afficher __n__ de plus",
+        "marker": "__time__ : __setting__ de __from__ à __to__"
+      },
+      "current": {
+        "title": "Réglages actuels",
+        "time": "Situation : __time__.",
+        "hint": "Cliquez sur un réglage pour afficher son évolution dans le graphique, quatre au maximum. Aucune modification n’est possible ici.",
+        "range": "__min__ à __max__",
+        "last": "__time__ : était __from__",
+        "changed": "__n__ modifié(s)",
+        "count": "modifié __n__×"
+      },
+      "search": {
+        "placeholder": "Rechercher par numéro, nom ou adresse",
+        "label": "Rechercher un réglage",
+        "chosen": "Réglages choisis, dans le graphique",
+        "none": "Aucun réglage trouvé.",
+        "full": "Vous en avez déjà choisi quatre. Retirez-en un d’abord.",
+        "remove": "Ne plus afficher __setting__",
+        "show": "Vers le graphique"
+      },
+      "origins": {
+        "flow": "Flow",
+        "capability": "Commande dans Homey",
+        "adaptive": "Régulation adaptative",
+        "dashboard": "Surveillance en direct",
+        "settings": "Réglages dans Homey",
+        "app": "Cette application",
+        "pump-adjusted": "La pompe à chaleur a ajusté la valeur",
+        "external": "Hors de l’application",
+        "external-offline": "Hors de l’application, pendant une interruption",
+        "unknown": "Inconnu"
+      },
+      "groups": {
+        "operation": "Commande",
+        "dhw": "Eau chaude et appoint",
+        "zone1": "Zone 1",
+        "zone2": "Zone 2"
+      },
+      "names": {
+        "4-2100": "Mode de fonctionnement",
+        "4-2101": "Zones marche/arrêt",
+        "4-2102": "Fonction eau chaude",
+        "4-2103.3": "Appoint électrique forcé",
+        "4-2103.4": "Mode silencieux",
+        "4-2103.6": "Fonction de désinfection",
+        "4-2105": "Température de consigne, eau chaude",
+        "4-2106": "Zone 1, température de consigne, refroidissement",
+        "4-2107": "Zone 1, température de consigne, chauffage",
+        "4-2108": "Zone 1, température de consigne, refroidissement en automatique",
+        "4-2109": "Zone 1, température de consigne, chauffage en automatique",
+        "4-2110": "Zone 2, température de consigne, refroidissement",
+        "4-2111": "Zone 2, température de consigne, chauffage",
+        "4-2112": "Zone 2, température de consigne, refroidissement en automatique",
+        "4-2113": "Zone 2, température de consigne, chauffage en automatique",
+        "4-2114": "Température ambiante de consigne"
+      },
+      "options": {
+        "offOn": {
+          "0": "arrêt",
+          "1": "marche"
+        },
+        "hvacMode": {
+          "0": "arrêt",
+          "1": "refroidissement",
+          "2": "chauffage",
+          "4": "automatique"
+        },
+        "zones": {
+          "0": "toutes les zones à l’arrêt",
+          "1": "zone 1 en marche",
+          "2": "zone 2 en marche",
+          "3": "les deux zones en marche"
+        },
+        "silent": {
+          "0": "arrêt",
+          "1": "niveau 1",
+          "2": "niveau 2"
+        }
+      }
+    }
+  },
   "forecast_advice": {
     "wait": "Attendre __hours__ h, __percent__ % plus efficace à __temperature__ °C",
     "heat_now": "Chauffer maintenant, __percent__ % moins efficace dans __hours__ h",
