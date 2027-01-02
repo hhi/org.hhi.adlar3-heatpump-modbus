@@ -72,6 +72,8 @@ Ouvrez les tableaux de bord avec un navigateur sur le meme reseau local que Home
 - http://<homey-ip>:8090/live - tableau live des capacites, groupe par statut, consignes, capteurs, puissance, performance et diagnostic
 - http://<homey-ip>:8090/expert - tableau expert avec adresses Modbus, identifiants de parametres P/L et outils de lecture/ecriture live
 - http://<homey-ip>:8090/changelog - journal des changements de registres avec compteurs, intervalles et recommandations de groupe de polling par registre
+- http://<homey-ip>:8090/grafieken - graphiques des 31 derniers jours, avec les reglages actuels et modifies, les totaux par jour et l'enregistrement en CSV
+- http://<homey-ip>:8090/processchema - schema de processus en direct
 
 Remplacez <homey-ip> par l'adresse IP de votre Homey Pro. Utilisez le tableau expert avec prudence : les registres Modbus modifiables peuvent changer le comportement de la pompe a chaleur.
 Le port par defaut des tableaux de bord est 8090 ; si vous avez modifie le parametre Port des tableaux de bord, utilisez ce port dans l'URL.

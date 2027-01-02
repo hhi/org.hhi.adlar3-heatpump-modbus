@@ -14,16 +14,20 @@ import { SnapshotTriggerService } from './snapshot-trigger-service';
 import { Adlar3ModbusService, DataSnapshot } from '../protocol/adlar3-modbus-service';
 import { CONTROL_REGISTERS } from '../protocol/adlar3-modbus-registers';
 import {
-  ModbusBlockError, ModbusResponseMismatchError, ModbusResponseStats, RegisterChangeEntry, RegisterChangeLogMode,
+  ModbusBlockError, ModbusResponseMismatchError, ModbusResponseStats, RecordedRegisterConfig, RegisterChangeEntry,
+  RegisterChangeLogMode,
 } from '../protocol/modbus-tcp-service';
 import { DeviceFeature } from '../protocol/modbus-runtime-service';
 import { RollingCOPCalculator } from '../../shared/services/rolling-cop-calculator';
+import { Defrost24hCounter } from '../../shared/defrost-24h-counter';
 import { type BuildingProfileType } from '../../shared/adaptive/building-model-learner';
 import { formatDayMonthTime, nextLocalMidnight, resolveHomeyTimezone } from '../../shared/utils/time-format';
 import { isExternalValueFresh } from '../../shared/utils/external-value-age';
 import { type WaterTempLimits } from '../../shared/adaptive/setpoint-range';
 
 type TemperatureRegisterScale = 'x1' | 'x10';
+
+const DEFROST_24H_STORE_KEY = 'defrost_24h_history';
 
 // ADR-042: Verbindingskwaliteit als expliciete runtime-state
 export type ConnectionQuality = 'online' | 'degraded' | 'offline';
@@ -34,6 +38,10 @@ export interface ServiceCoordinatorOptions {
   /** Waarschuwingen (niveau WARN), zoals een verworpen Modbus-antwoord */
   warn?: (message: string, ...args: unknown[]) => void;
   onSnapshot?: (snapshot: DataSnapshot) => void;
+  /** Used energy, and its costs when the price is known (v3.20.0) */
+  onEnergy?: (energyKwh: number, cost: number | null) => void;
+  /** Every value of a setting that is read or written, for the history */
+  onSettingValue?: RecordedRegisterConfig['onValue'];
 }
 
 export interface ServiceInitializationResult {
@@ -67,6 +75,9 @@ export class ServiceCoordinator {
   private _disconnectDailyResetTimer: NodeJS.Timeout | null = null;
   private _prevDefrosting = false;
   private _defrostStartedAt: number | null = null;
+  // Rolling 24h defrost counters (adlar_defrost_count_24h / adlar_defrost_minutes_24h)
+  private defrost24h = new Defrost24hCounter();
+  private defrost24hInterval: NodeJS.Timeout | null = null;
 
   // ADR-042: Connection quality state machine
   private _connectionQuality: ConnectionQuality = 'offline';
@@ -86,6 +97,8 @@ export class ServiceCoordinator {
 
   // Dashboard snapshot callback (ADR-041a)
   private readonly onSnapshot?: (snapshot: DataSnapshot) => void;
+  private readonly onEnergy?: ServiceCoordinatorOptions['onEnergy'];
+  private readonly onSettingValue?: ServiceCoordinatorOptions['onSettingValue'];
 
   // Event handler references (prevent memory leaks)
   private onHealthDegradedHandler?: (data: { capability: string; healthData: unknown }) => void;
@@ -100,6 +113,8 @@ export class ServiceCoordinator {
     this.logger = options.logger || (() => {});
     this.warn = options.warn || this.logger;
     this.onSnapshot = options.onSnapshot;
+    this.onEnergy = options.onEnergy;
+    this.onSettingValue = options.onSettingValue;
 
     this._initializeServices();
     this._setupEventHandlers();
@@ -147,6 +162,7 @@ export class ServiceCoordinator {
     this.capabilityHealth = new CapabilityHealthService(opts);
     this.energyTracking = new EnergyTrackingService({
       ...opts,
+      onEnergy: this.onEnergy,
       readInternalPower: () => {
         const snapshot = this.getCurrentSnapshot();
         const timestamp = this._lastSuccessfulFastPollAt;
@@ -193,6 +209,7 @@ export class ServiceCoordinator {
           maxReconnects: 0,
         },
         timerProvider,
+        onSettingValue: this.onSettingValue,
       }),
       onData: this._handleModbusData.bind(this),
       onConnected: this._handleConnected.bind(this),
@@ -329,6 +346,7 @@ export class ServiceCoordinator {
       }
 
       this._startHealthMonitoring();
+      await this._startDefrost24h();
       this.isInitialized = true;
 
       this.logger('ServiceCoordinator: Initialization complete', {
@@ -387,6 +405,38 @@ export class ServiceCoordinator {
         await this.device.setCapabilityValue('adlar_external_solar_radiation', solarRadiation);
       }
       this.logger(`ServiceCoordinator: Restored external solar radiation: ${solarRadiation} W/m²`);
+    }
+  }
+
+  /**
+   * Restore the 24h defrost history and refresh the counters every 30 minutes,
+   * so they also decrease when no new defrost cycle occurs.
+   */
+  private async _startDefrost24h(): Promise<void> {
+    if (!this.device.hasCapability('adlar_defrost_count_24h') && !this.device.hasCapability('adlar_defrost_minutes_24h')) {
+      return;
+    }
+    this.defrost24h = Defrost24hCounter.restore(await this.device.getStoreValue(DEFROST_24H_STORE_KEY));
+    this._updateDefrost24hCapabilities();
+    this.defrost24hInterval = this.device.homey.setInterval(() => this._updateDefrost24hCapabilities(), 30 * 60 * 1000);
+  }
+
+  private _recordDefrost24h(durationSec: number): void {
+    this.defrost24h.record(durationSec);
+    this.device.setStoreValue(DEFROST_24H_STORE_KEY, this.defrost24h.getEvents()).catch((e: unknown) => {
+      this.logger('ServiceCoordinator: Failed to persist defrost 24h history', e);
+    });
+    this._updateDefrost24hCapabilities();
+  }
+
+  private _updateDefrost24hCapabilities(): void {
+    const { count, minutes } = this.defrost24h.getStats();
+    for (const [capability, value] of [['adlar_defrost_count_24h', count], ['adlar_defrost_minutes_24h', minutes]] as const) {
+      if (this.device.hasCapability(capability)) {
+        this.device.setCapabilityValue(capability, value).catch((e: unknown) => {
+          this.logger(`ServiceCoordinator: Failed to update ${capability}`, e);
+        });
+      }
     }
   }
 
@@ -531,6 +581,7 @@ export class ServiceCoordinator {
       // @ts-expect-error - Accessing MyDevice.getOutdoorTemperatureWithFallback() (not in Homey.Device base type)
       const outdoorTemp = snapshot.sensors.ambientT4?.value ?? (this.device.getOutdoorTemperatureWithFallback() as number | null);
       this._defrostStartedAt = null;
+      this._recordDefrost24h(durationSec);
       // Without an outdoor temperature there is nothing to learn from this defrost
       if (outdoorTemp !== null) {
         this.adaptiveControl.onDefrostComplete(outdoorTemp, durationSec).catch((e) => {
@@ -939,6 +990,11 @@ export class ServiceCoordinator {
     if (this.healthCheckInterval) {
       clearInterval(this.healthCheckInterval);
       this.healthCheckInterval = null;
+    }
+
+    if (this.defrost24hInterval) {
+      this.device.homey.clearInterval(this.defrost24hInterval);
+      this.defrost24hInterval = null;
     }
 
     if (this._disconnectStatusTimer) {

@@ -72,6 +72,8 @@ Open de dashboards met een browser op hetzelfde lokale netwerk als Homey:
 - http://<homey-ip>:8090/live - live capability-dashboard gegroepeerd op status, setpoints, sensoren, vermogen, prestaties en diagnostiek
 - http://<homey-ip>:8090/expert - expertdashboard met Modbus-adressen, P/L-parameter-ID's en live lees-/schrijftools
 - http://<homey-ip>:8090/changelog - register change log met wijzigingsteller, intervallen en pollgroepadvies per register
+- http://<homey-ip>:8090/grafieken - grafieken van de laatste 31 dagen, met de huidige en gewijzigde instellingen, totalen per dag en opslaan als CSV
+- http://<homey-ip>:8090/processchema - live processchema
 
 Meekijken kan zonder code. Voor het wijzigen van een waarde vul je één keer per browser de toegangscode in. Je vindt die in de apparaatinstellingen van de warmtepomp, onder Toegangscode live monitoring.
 

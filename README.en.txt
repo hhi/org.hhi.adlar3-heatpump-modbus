@@ -72,6 +72,8 @@ Open the dashboards from a browser on the same local network as Homey:
 - http://<homey-ip>:8090/live - live capability dashboard grouped by status, setpoints, sensors, power, performance and diagnostics
 - http://<homey-ip>:8090/expert - expert register dashboard with Modbus addresses, P/L parameter IDs and live read/write tools
 - http://<homey-ip>:8090/changelog - register change log with per-register change counts, intervals and poll-group recommendations
+- http://<homey-ip>:8090/grafieken - charts of the last 31 days, with the current and changed settings, totals per day and saving as CSV
+- http://<homey-ip>:8090/processchema - live process diagram
 
 Viewing works without a code. To change a value, enter the access code once per browser. You find it in the heat pump's device settings, under Live monitoring access code.
 
